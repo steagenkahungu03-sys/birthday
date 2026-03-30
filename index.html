@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Lovette 🎉</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            color: white;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        .gallery {
+            padding: 40px;
+        }
+
+        .gallery img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            margin: 10px;
+            border-radius: 20px;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .message {
+            padding: 40px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            padding: 30px;
+            font-size: 1.5rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            background: white;
+            color: #ff4d6d;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            top: -10px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🎉 Happy Birthday Lovette 🎂</h1>
+        <p>
+            To my amazing sister 😂❤️<br>
+            You are beautiful, crazy (in a good way), and one of the best people in my life.
+            Today is all about you — so smile, laugh, and enjoy every moment 😌✨
+        </p>
+        <button onclick="playMusic()">Tap for Surprise 🎶</button>
+    </div>
+
+    <div class="gallery">
+        <h2>📸 Our Memories</h2>
+        <img src="photo1.jpg" alt="Memory 1">
+        <img src="photo2.jpg" alt="Memory 2">
+        <img src="photo3.jpg" alt="Memory 3">
+        <img src="photo4.jpg" alt="Memory 4">
+        <img src="photo5.jpg" alt="Memory 5">
+        <img src="photo6.jpg" alt="Memory 6">
+        <img src="photo7.jpg" alt="Memory 7">
+        <img src="photo8.jpg" alt="Memory 8">
+    </div>
+
+    <div class="message">
+        <h2>💌 Message For You</h2>
+        <p>
+            Lovette ❤️<br>
+            I don't say this enough, but you really mean a lot to me.
+            Even when you're being annoying 😂, you're still my favorite person.
+            Thank you for the laughs, the memories, and just being YOU.
+            I hope this year brings you happiness, success, and everything you dream about.
+            And don't worry… I'm still the better sibling 😌🔥
+        </p>
+    </div>
+
+    <div class="footer">
+        🎁 You deserve the world… and maybe a little extra cake too 😂🎂
+    </div>
+
+    <audio id="music" src="song.mp3"></audio>
+
+    <script>
+        function playMusic() {
+            document.getElementById("music").play();
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                let confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.style.left = Math.random() * window.innerWidth + "px";
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
